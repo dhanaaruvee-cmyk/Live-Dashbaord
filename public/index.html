@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Live Dashboard</h1>
+      <div class="status">
+        <span id="socket-status" class="badge badge-red">Disconnected</span>
+        <span id="last-updated" class="muted">—</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-header">
+          <h2>Overview</h2>
+        </div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-label">CPU</div>
+            <div id="cpu" class="kpi-value">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Memory</div>
+            <div id="memory" class="kpi-value">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">RPS</div>
+            <div id="rps" class="kpi-value">0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">p95 Latency</div>
+            <div id="latency" class="kpi-value">0 ms</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Errors/min</div>
+            <div id="errors" class="kpi-value">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-2">
+        <div class="card-header">
+          <h2>Trends</h2>
+        </div>
+        <div class="charts">
+          <canvas id="chart-cpu"></canvas>
+          <canvas id="chart-memory"></canvas>
+          <canvas id="chart-latency"></canvas>
+          <canvas id="chart-rps"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/main.js"></script>
+  </body>
+  </html>
+
